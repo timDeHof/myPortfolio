@@ -28,6 +28,14 @@ describe("vitest coverage config", () => {
   });
 });
 
+describe("vitest test files", () => {
+  // Worktrees in .claude/ are other checkouts, and their tests fail when run
+  // from this one, which blocked every push
+  it("skips worktrees in .claude", () => {
+    expect(vitestConfig.test?.exclude).toContain(".claude/**");
+  });
+});
+
 describe("vitest env", () => {
   // A local .env could otherwise set it, and App.tsx builds the React Query
   // devtools only in development, so local coverage differed from CI's
