@@ -26,8 +26,9 @@ const vitestConfig = defineConfig({
       VITE_NODE_ENV: 'test',
     },
     environment: 'jsdom',
-    // Playwright specs run against the build with `pnpm test:e2e`
-    exclude: [...configDefaults.exclude, 'e2e/**'],
+    // Playwright specs run against the build with `pnpm test:e2e`. Worktrees in
+    // .claude/ are other checkouts, which run their own tests.
+    exclude: [...configDefaults.exclude, 'e2e/**', '.claude/**'],
     globals: true,
     coverage: {
       // Without include, files no test imports are left out instead of counting as 0%
