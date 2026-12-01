@@ -4,7 +4,7 @@
 // Zero dependencies (node:zlib), so it adds nothing to the lockfile CI installs
 // with --frozen-lockfile. Node 20 compatible: readdirSync, no fs.globSync.
 //
-// Metric: sum of gzipped build/assets/*.js. The service worker precaches every
+// Metric: sum of gzipped build/assets/**/*.js. The service worker precaches every
 // chunk (vite.config.ts globPatterns), so total JS is the real download cost,
 // not just the entry. sw.js and workbox-*.js live at the build root, not under
 // assets/, so they are excluded as infra. The blog.lazy chunk carries the blog
@@ -21,7 +21,7 @@ const LIMIT_KB = 360;
 
 let files;
 try {
-  files = readdirSync(ASSETS_DIR).filter(name => name.endsWith(".js"));
+  files = readdirSync(ASSETS_DIR, { recursive: true }).filter(name => name.endsWith(".js"));
 }
 catch {
   console.error(`size-gate: cannot read ${ASSETS_DIR}/. Run \`pnpm build\` first.`);
