@@ -2,6 +2,7 @@ import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
 
 import { Footer } from "../components/layout/footer";
 import { Navbar } from "../components/layout/navbar";
+import { LINK_CLASS } from "../lib/link-class";
 
 export const Route = createRootRoute({
   component: () => (
@@ -28,7 +29,7 @@ export const Route = createRootRoute({
       <div className="text-center">
         <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
         <p className="text-xl text-muted-foreground mb-6">Page not found</p>
-        <Link to="/" className="text-secondary hover:text-secondary/80 text-lg">
+        <Link to="/" className={`${LINK_CLASS} text-lg`}>
           Go home
         </Link>
       </div>
